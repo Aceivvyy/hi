@@ -1,0 +1,202 @@
+<!--
+  hi-purnima.html
+  Single-file webpage to say "HI to PURNIMA" with a momo image.
+  Usage:
+    1. Save this file as `hi-purnima.html` in your repo.
+    2. Add a file named `momo.png` to the same folder (the image of the momo you want to show).
+    3. Push to GitHub and enable GitHub Pages for the repository (Settings → Pages → Deploy from main branch).
+
+  Feel free to edit the message, fonts, colors, or the image filename.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hi Purnima ✨</title>
+  <style>
+    :root{
+      --bg:#0f1724; /* deep blue */
+      --card:#0b1220;
+      --accent:#ff7aa2;
+      --glow: 0 10px 30px rgba(255,122,162,0.15);
+      --glass: rgba(255,255,255,0.03);
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(255,122,162,0.06), transparent),
+                  linear-gradient(180deg,#071026 0%, #071026 40%, #081226 100%);
+      color:#e6eef8;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    .card{
+      width:min(920px, 96%);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:20px;
+      padding:28px;
+      box-shadow: var(--glow);
+      display:flex;
+      gap:28px;
+      align-items:center;
+      justify-content:space-between;
+      border:1px solid rgba(255,255,255,0.04);
+      backdrop-filter: blur(6px) saturate(120%);
+    }
+    .left{
+      flex:1 1 60%;
+    }
+    h1{
+      margin:0 0 8px 0;
+      font-size: clamp(34px, 6vw, 64px);
+      letter-spacing:6px;
+      text-transform:uppercase;
+      background: linear-gradient(90deg, #fff, var(--accent));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      filter: drop-shadow(0 6px 18px rgba(0,0,0,0.45));
+    }
+    .subtitle{
+      margin:0 0 18px 0;
+      color: #bcd3ee;
+      font-size: clamp(14px, 2.2vw, 18px);
+    }
+    .message{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;
+      padding:14px 16px;
+      max-width:560px;
+      color:#dcecff;
+      box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+      font-size:16px;
+      line-height:1.45;
+    }
+    .right{
+      width:220px;
+      height:220px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+    }
+    .momo-wrap{
+      width:100%;
+      height:100%;
+      border-radius:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      padding:14px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      transition: transform 400ms cubic-bezier(.2,.9,.25,1);
+    }
+    .momo-wrap:hover{ transform: translateY(-6px) rotate(-2deg); }
+    img.momo{
+      max-width:100%;
+      max-height:100%;
+      display:block;
+      border-radius:12px;
+      filter: drop-shadow(0 18px 40px rgba(0,0,0,0.55));
+    }
+
+    /* animated confetti-like sparkles */
+    .sparkles{
+      position:absolute;
+      inset: -30px -30px auto auto;
+      pointer-events:none;
+      width:120px;height:120px;
+      opacity:0.9;
+    }
+    .sparkle{position:absolute;width:6px;height:6px;border-radius:2px;opacity:0;transform:scale(0);}
+
+    /* footer */
+    .foot{
+      margin-top:16px;
+      font-size:13px;
+      color:#9fb7d8;
+    }
+    @media (max-width:720px){
+      .card{flex-direction:column;align-items:center;padding:20px;gap:18px}
+      .right{width:180px;height:180px}
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <div class="left">
+      <h1>HI PURNIMA</h1>
+      <p class="subtitle">a little note & a momo just for you 💖</p>
+
+      <div class="message" aria-live="polite">
+        hey purnima —<br>
+        this page was made to say hi and make you smile. i hope your day is as warm as a fresh momo! 😋
+      </div>
+
+      <div class="foot">Made with ❤️ — put <code>momo.png</code> in the same folder as this file to show the image.</div>
+    </div>
+
+    <div class="right" aria-hidden="false">
+      <div class="momo-wrap" id="momoWrap">
+        <!-- Put your momo image file in the repo named momo.png -->
+        <img class="momo" id="momoImg" src="momo.png" alt="A yummy momo image">
+      </div>
+      <svg class="sparkles" viewBox="0 0 120 120" aria-hidden="true">
+        <!-- decorative sparkles, JS will clone and animate -->
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    // small sparkle generator for a bit of life
+    const svg = document.querySelector('.sparkles');
+    function rand(min,max){return Math.random()*(max-min)+min}
+    for(let i=0;i<10;i++){
+      const el = document.createElementNS('http://www.w3.org/2000/svg','rect');
+      el.setAttribute('width',rand(3,7));
+      el.setAttribute('height',rand(3,7));
+      el.setAttribute('x',rand(0,110));
+      el.setAttribute('y',rand(0,110));
+      el.setAttribute('rx',1);
+      el.setAttribute('fill','white');
+      el.style.opacity = 0;
+      svg.appendChild(el);
+      (function(e,delay){
+        setTimeout(()=>{
+          e.animate([
+            {transform:'translateY(0) scale(0.2)', opacity:0},
+            {transform:`translateY(${rand(-18,-6)}px) scale(1)`, opacity:0.9},
+            {transform:`translateY(${rand(-40,-18)}px) scale(0.6)`, opacity:0}
+          ],{duration:1200+Math.random()*1400, iterations: Infinity, easing:'cubic-bezier(.2,.9,.25,1)', delay: Math.random()*600})
+        }, delay)
+      })(el, i*80)
+    }
+
+    // fallback: if momo image not found, show a simple placeholder
+    const momoImg = document.getElementById('momoImg');
+    momoImg.addEventListener('error', ()=>{
+      momoImg.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+        `<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"480\" viewBox=\"0 0 480 480\">`+
+        `<rect width=\"100%\" height=\"100%\" fill=\"#f8f0e8\"/>`+
+        `<text x=\"50%\" y=\"50%\" dominant-baseline=\"middle\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"28\" fill=\"#c05a32\">PUT momo.png HERE</text></svg>`
+      );
+      momoImg.style.filter = 'none';
+    });
+
+    // small accessible animation: announce when image loads
+    momoImg.addEventListener('load', ()=>{
+      // does nothing visually but could be extended
+      console.log('momo loaded');
+    });
+  </script>
+</body>
+</html>
